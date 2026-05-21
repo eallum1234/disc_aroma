@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DISC 향기 추천</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">DISC Aroma Blend</p>
+          <h1>DISC 점수로 오늘의 향 방향을 찾기</h1>
+          <p class="hero-copy">
+            적응 스타일과 자연 스타일의 차이를 계산해 과사용, 소진, 회복 방향을
+            정리하고 어울리는 오일 조합을 추천합니다.
+          </p>
+        </div>
+        <div class="hero-panel" aria-label="DISC 축 설명">
+          <div class="axis-grid">
+            <span>D / I</span>
+            <strong>능동형</strong>
+            <span>S / C</span>
+            <strong>수동형</strong>
+            <span>D / C</span>
+            <strong>과업지향</strong>
+            <span>I / S</span>
+            <strong>대인지향</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form class="input-panel" id="discForm">
+          <div class="panel-heading">
+            <p class="eyebrow">Input</p>
+            <h2>점수 입력</h2>
+          </div>
+
+          <fieldset>
+            <legend>기준 환경</legend>
+            <div class="segmented" id="environmentGroup">
+              <label><input type="radio" name="environment" value="직장" checked />직장</label>
+              <label><input type="radio" name="environment" value="가정" />가정</label>
+              <label><input type="radio" name="environment" value="관계" />관계</label>
+              <label><input type="radio" name="environment" value="수업" />수업</label>
+            </div>
+          </fieldset>
+
+          <div class="score-grid" id="scoreGrid"></div>
+
+          <div class="form-actions">
+            <button type="button" class="secondary-button" id="sampleButton">예시값 넣기</button>
+            <button type="reset" class="ghost-button">초기화</button>
+          </div>
+        </form>
+
+        <section class="result-panel" aria-live="polite">
+          <div class="panel-heading">
+            <p class="eyebrow">Result</p>
+            <h2>분석 결과</h2>
+          </div>
+
+          <div class="result-summary">
+            <div>
+              <span>주요 상태</span>
+              <strong id="mainStatus">점수를 입력하면 표시됩니다</strong>
+            </div>
+            <div>
+              <span>향 방향</span>
+              <strong id="scentDirection">-</strong>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="discChart" width="720" height="300" aria-label="DISC 점수 그래프"></canvas>
+          </div>
+
+          <div class="result-block">
+            <h3>해석</h3>
+            <p id="interpretation">적응 스타일과 자연 스타일의 차이를 기준으로 해석합니다.</p>
+          </div>
+
+          <div class="oil-section">
+            <div class="result-block">
+              <h3>추천 오일</h3>
+              <div class="chips" id="recommendedOils"></div>
+            </div>
+            <div class="result-block">
+              <h3>피해야 할 방향</h3>
+              <div class="chips muted" id="avoidOils"></div>
+            </div>
+          </div>
+
+          <div class="result-block note">
+            <h3>환경 메모</h3>
+            <p id="environmentNote">현재 선택한 환경에 맞춰 문장이 조정됩니다.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
